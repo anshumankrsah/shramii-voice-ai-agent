@@ -1,0 +1,97 @@
+name: Real database and Python API validation
+on:
+  push:
+    paths:
+      - 'Shramii_Voice_AI_Agent_Source.zip'
+      - '.github/workflows/integration-tests.yml'
+  workflow_dispatch:
+    inputs:
+      test_mistral:
+        description: 'Opt-in live Mistral validation (requires API secret; may incur usage charges)'
+        required: false
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: shramii_demo
+          POSTGRES_USER: shramii_demo
+          POSTGRES_PASSWORD: local_demo_only
+        options: >-
+          --health-cmd "pg_isready -U shramii_demo -d shramii_demo"
+          --health-interval 5s --health-timeout 3s --health-retries 12
+        ports:
+          - 5432:5432
+      mongo:
+        image: mongo:8
+        ports:
+          - 27017:27017
+    env:
+      POSTGRES_DSN: postgresql://shramii_demo:local_demo_only@127.0.0.1:5432/shramii_demo
+      MONGO_URI: mongodb://127.0.0.1:27017/
+      LANGSMITH_TRACING: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Extract source and install dependencies
+        run: |
+          mkdir source
+          unzip -q Shramii_Voice_AI_Agent_Source.zip -d source
+          python -m pip install -r source/requirements.txt
+      - name: Test LangGraph, HTTP API, real PostgreSQL and real MongoDB
+        working-directory: source
+        run: |
+          set -o pipefail
+          python -m unittest discover -s tests -v 2>&1 | tee /tmp/shramii-tests.txt
+          if grep -E 'skipped=|\.\.\. skipped ' /tmp/shramii-tests.txt; then
+            echo 'Integration suite must not skip database tests'
+            exit 1
+          fi
+      - name: Run live database integration and verify query results
+        working-directory: source
+        run: |
+          python -m app.cli --db --out /tmp/shramii-live-evidence
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('/tmp/shramii-live-evidence')
+          schedule=json.loads((p/'postgres_schedule_query.json').read_text())
+          humans=json.loads((p/'mongo_human_query.json').read_text())
+          assert len(schedule)==10, schedule
+          assert len(humans)==8, humans
+          assert len({(v['technician_id'],v['slot']) for v in schedule})==10
+          print('PASS: PostgreSQL returned 10 unique schedule rows; MongoDB returned 8 human review documents.')
+          PY
+          cp /tmp/shramii-tests.txt /tmp/shramii-live-evidence/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real-db-and-api-evidence
+          path: /tmp/shramii-live-evidence/
+  mistral:
+    if: github.event_name == 'workflow_dispatch' && inputs.test_mistral
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+      LANGSMITH_TRACING: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          mkdir source
+          unzip -q Shramii_Voice_AI_Agent_Source.zip -d source
+          python -m pip install -r source/requirements.txt
+      - name: Run one synthetic Mistral scenario
+        working-directory: source
+        run: python -m tools.verify_mistral
