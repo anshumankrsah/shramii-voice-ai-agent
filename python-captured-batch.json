@@ -1,0 +1,1206 @@
+{
+  "run_id": "90a2c034-e473-4532-a8e3-05140a4d404f",
+  "service_date": "2026-12-29",
+  "mode": "rules",
+  "schedule": [
+    {
+      "visit_id": "V01",
+      "customer_id": "C01",
+      "technician_id": "T01",
+      "slot": "09:00",
+      "service_date": "2026-12-29",
+      "status": "hold"
+    },
+    {
+      "visit_id": "V02",
+      "customer_id": "C02",
+      "technician_id": "T02",
+      "slot": "09:00",
+      "service_date": "2026-12-29",
+      "status": "hold"
+    },
+    {
+      "visit_id": "V04",
+      "customer_id": "C04",
+      "technician_id": "T01",
+      "slot": "11:00",
+      "service_date": "2026-12-29",
+      "status": "hold"
+    },
+    {
+      "visit_id": "V05",
+      "customer_id": "C05",
+      "technician_id": "T01",
+      "slot": "14:00",
+      "service_date": "2026-12-29",
+      "status": "hold"
+    },
+    {
+      "visit_id": "V06",
+      "customer_id": "C06",
+      "technician_id": "T02",
+      "slot": "11:00",
+      "service_date": "2026-12-29",
+      "status": "hold"
+    },
+    {
+      "visit_id": "V07",
+      "customer_id": "C07",
+      "technician_id": "T03",
+      "slot": "11:00",
+      "service_date": "2026-12-29",
+      "status": "hold"
+    },
+    {
+      "visit_id": "V08",
+      "customer_id": "C08",
+      "technician_id": "T02",
+      "slot": "14:00",
+      "service_date": "2026-12-29",
+      "status": "hold"
+    },
+    {
+      "visit_id": "V09",
+      "customer_id": "C09",
+      "technician_id": "T01",
+      "slot": "16:00",
+      "service_date": "2026-12-29",
+      "status": "confirmed"
+    },
+    {
+      "visit_id": "W01",
+      "customer_id": "C11",
+      "technician_id": "T03",
+      "service_date": "2026-12-29",
+      "slot": "09:00",
+      "status": "waiting_list_tentative"
+    },
+    {
+      "visit_id": "W02",
+      "customer_id": "C12",
+      "technician_id": "T02",
+      "service_date": "2026-12-29",
+      "slot": "16:00",
+      "status": "waiting_list_tentative"
+    }
+  ],
+  "customers": [
+    {
+      "customer_id": "C01",
+      "name": "Mock Customer 01",
+      "do_not_call": false
+    },
+    {
+      "customer_id": "C02",
+      "name": "Mock Customer 02",
+      "do_not_call": false
+    },
+    {
+      "customer_id": "C03",
+      "name": "Mock Customer 03",
+      "do_not_call": false
+    },
+    {
+      "customer_id": "C04",
+      "name": "Mock Customer 04",
+      "do_not_call": false
+    },
+    {
+      "customer_id": "C05",
+      "name": "Mock Customer 05",
+      "do_not_call": false
+    },
+    {
+      "customer_id": "C06",
+      "name": "Mock Customer 06",
+      "do_not_call": false
+    },
+    {
+      "customer_id": "C07",
+      "name": "Mock Customer 07",
+      "do_not_call": false
+    },
+    {
+      "customer_id": "C08",
+      "name": "Mock Customer 08",
+      "do_not_call": true
+    },
+    {
+      "customer_id": "C09",
+      "name": "Mock Customer 09",
+      "do_not_call": false
+    },
+    {
+      "customer_id": "C10",
+      "name": "Mock Customer 10",
+      "do_not_call": false
+    },
+    {
+      "customer_id": "C11",
+      "name": "Mock Customer 11",
+      "do_not_call": false
+    },
+    {
+      "customer_id": "C12",
+      "name": "Mock Customer 12",
+      "do_not_call": false
+    },
+    {
+      "customer_id": "C13",
+      "name": "Mock Customer 13",
+      "do_not_call": false
+    },
+    {
+      "customer_id": "C14",
+      "name": "Mock Customer 14",
+      "do_not_call": false
+    }
+  ],
+  "documents": [
+    {
+      "run_id": "90a2c034-e473-4532-a8e3-05140a4d404f",
+      "visit_id": "V01",
+      "case_id": "1",
+      "transcript": {
+        "key": "7",
+        "customer_reply": "",
+        "agent_messages": [
+          "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+          "Invalid choice. Please press 1, 2 or 3.",
+          "Invalid key: hold slot and route to retry queue.",
+          "Human handoff queued."
+        ]
+      },
+      "details": {},
+      "rag": null,
+      "decision": {
+        "visit_id": "V01",
+        "customer_id": "C01",
+        "case_id": "1",
+        "action": "human_review",
+        "human_handoff": true,
+        "reason": "Invalid key: hold slot and route to retry queue.",
+        "urgency": "normal"
+      },
+      "events": [
+        {
+          "node": "calling_agent",
+          "event": {
+            "status": "invalid_key",
+            "key": "7"
+          }
+        },
+        {
+          "node": "decision_agent",
+          "event": {
+            "visit_id": "V01",
+            "customer_id": "C01",
+            "case_id": "1",
+            "action": "human_review",
+            "human_handoff": true,
+            "reason": "Invalid key: hold slot and route to retry queue.",
+            "urgency": "normal"
+          }
+        },
+        {
+          "node": "human_handoff",
+          "event": {
+            "visit_id": "V01",
+            "reason": "Invalid key: hold slot and route to retry queue.",
+            "priority": "normal",
+            "contact_method": "human_review"
+          }
+        }
+      ],
+      "human_queue": [
+        {
+          "visit_id": "V01",
+          "reason": "Invalid key: hold slot and route to retry queue.",
+          "priority": "normal",
+          "contact_method": "human_review"
+        }
+      ]
+    },
+    {
+      "run_id": "90a2c034-e473-4532-a8e3-05140a4d404f",
+      "visit_id": "V02",
+      "case_id": "2",
+      "transcript": {
+        "key": null,
+        "customer_reply": "",
+        "agent_messages": [
+          "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+          "No answer recorded; do not treat as confirmation.",
+          "No answer: hold slot and route to retry queue.",
+          "Human handoff queued."
+        ]
+      },
+      "details": {},
+      "rag": null,
+      "decision": {
+        "visit_id": "V02",
+        "customer_id": "C02",
+        "case_id": "2",
+        "action": "human_review",
+        "human_handoff": true,
+        "reason": "No answer: hold slot and route to retry queue.",
+        "urgency": "normal"
+      },
+      "events": [
+        {
+          "node": "calling_agent",
+          "event": {
+            "status": "no_answer",
+            "key": null
+          }
+        },
+        {
+          "node": "decision_agent",
+          "event": {
+            "visit_id": "V02",
+            "customer_id": "C02",
+            "case_id": "2",
+            "action": "human_review",
+            "human_handoff": true,
+            "reason": "No answer: hold slot and route to retry queue.",
+            "urgency": "normal"
+          }
+        },
+        {
+          "node": "human_handoff",
+          "event": {
+            "visit_id": "V02",
+            "reason": "No answer: hold slot and route to retry queue.",
+            "priority": "normal",
+            "contact_method": "human_review"
+          }
+        }
+      ],
+      "human_queue": [
+        {
+          "visit_id": "V02",
+          "reason": "No answer: hold slot and route to retry queue.",
+          "priority": "normal",
+          "contact_method": "human_review"
+        }
+      ]
+    },
+    {
+      "run_id": "90a2c034-e473-4532-a8e3-05140a4d404f",
+      "visit_id": "V03",
+      "case_id": "3",
+      "transcript": {
+        "key": "1",
+        "customer_reply": "Actually, I will not be home",
+        "agent_messages": [
+          "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+          "Thank you. Let's confirm your visit details.",
+          "Please describe the appliance problem, a nearby address landmark and preferred time slot.",
+          "Customer will not be home; release slot and arrange follow-up.",
+          "Human handoff queued."
+        ]
+      },
+      "details": {
+        "language": "en",
+        "appliance_problem": null,
+        "landmark": null,
+        "preferred_slot": null,
+        "unclear_time": false,
+        "not_home": true,
+        "urgent": false,
+        "do_not_call": false,
+        "question": null
+      },
+      "rag": null,
+      "decision": {
+        "visit_id": "V03",
+        "customer_id": "C03",
+        "case_id": "3",
+        "action": "released_for_reschedule",
+        "human_handoff": true,
+        "reason": "Customer will not be home; release slot and arrange follow-up.",
+        "urgency": "normal"
+      },
+      "events": [
+        {
+          "node": "calling_agent",
+          "event": {
+            "status": "confirm",
+            "key": "1"
+          }
+        },
+        {
+          "node": "detail_agent",
+          "event": {
+            "json": {
+              "language": "en",
+              "appliance_problem": null,
+              "landmark": null,
+              "preferred_slot": null,
+              "unclear_time": false,
+              "not_home": true,
+              "urgent": false,
+              "do_not_call": false,
+              "question": null
+            },
+            "retrieval": null
+          }
+        },
+        {
+          "node": "decision_agent",
+          "event": {
+            "visit_id": "V03",
+            "customer_id": "C03",
+            "case_id": "3",
+            "action": "released_for_reschedule",
+            "human_handoff": true,
+            "reason": "Customer will not be home; release slot and arrange follow-up.",
+            "urgency": "normal"
+          }
+        },
+        {
+          "node": "human_handoff",
+          "event": {
+            "visit_id": "V03",
+            "reason": "Customer will not be home; release slot and arrange follow-up.",
+            "priority": "normal",
+            "contact_method": "human_review"
+          }
+        }
+      ],
+      "human_queue": [
+        {
+          "visit_id": "V03",
+          "reason": "Customer will not be home; release slot and arrange follow-up.",
+          "priority": "normal",
+          "contact_method": "human_review"
+        }
+      ]
+    },
+    {
+      "run_id": "90a2c034-e473-4532-a8e3-05140a4d404f",
+      "visit_id": "V04",
+      "case_id": "4",
+      "transcript": {
+        "key": "3",
+        "customer_reply": "Come sometime after lunch, maybe",
+        "agent_messages": [
+          "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+          "Let's find a different available time.",
+          "Please describe the appliance problem, a nearby address landmark and preferred time slot.",
+          "No unambiguous supported time slot; hold and clarify.",
+          "Human handoff queued."
+        ]
+      },
+      "details": {
+        "language": "en",
+        "appliance_problem": null,
+        "landmark": null,
+        "preferred_slot": null,
+        "unclear_time": true,
+        "not_home": false,
+        "urgent": false,
+        "do_not_call": false,
+        "question": null
+      },
+      "rag": null,
+      "decision": {
+        "visit_id": "V04",
+        "customer_id": "C04",
+        "case_id": "4",
+        "action": "clarify_time",
+        "human_handoff": true,
+        "reason": "No unambiguous supported time slot; hold and clarify.",
+        "urgency": "normal"
+      },
+      "events": [
+        {
+          "node": "calling_agent",
+          "event": {
+            "status": "reschedule",
+            "key": "3"
+          }
+        },
+        {
+          "node": "detail_agent",
+          "event": {
+            "json": {
+              "language": "en",
+              "appliance_problem": null,
+              "landmark": null,
+              "preferred_slot": null,
+              "unclear_time": true,
+              "not_home": false,
+              "urgent": false,
+              "do_not_call": false,
+              "question": null
+            },
+            "retrieval": null
+          }
+        },
+        {
+          "node": "decision_agent",
+          "event": {
+            "visit_id": "V04",
+            "customer_id": "C04",
+            "case_id": "4",
+            "action": "clarify_time",
+            "human_handoff": true,
+            "reason": "No unambiguous supported time slot; hold and clarify.",
+            "urgency": "normal"
+          }
+        },
+        {
+          "node": "human_handoff",
+          "event": {
+            "visit_id": "V04",
+            "reason": "No unambiguous supported time slot; hold and clarify.",
+            "priority": "normal",
+            "contact_method": "human_review"
+          }
+        }
+      ],
+      "human_queue": [
+        {
+          "visit_id": "V04",
+          "reason": "No unambiguous supported time slot; hold and clarify.",
+          "priority": "normal",
+          "contact_method": "human_review"
+        }
+      ]
+    },
+    {
+      "run_id": "90a2c034-e473-4532-a8e3-05140a4d404f",
+      "visit_id": "V05",
+      "case_id": "5",
+      "transcript": {
+        "key": "3",
+        "customer_reply": "Problem: fridge not cooling; landmark: Mock Park; time: 11:00",
+        "agent_messages": [
+          "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+          "Let's find a different available time.",
+          "Please describe the appliance problem, a nearby address landmark and preferred time slot.",
+          "Requested slot is full; retain original hold and offer alternatives through human.",
+          "Human handoff queued."
+        ]
+      },
+      "details": {
+        "language": "en",
+        "appliance_problem": "fridge not cooling",
+        "landmark": "Mock Park",
+        "preferred_slot": "11:00",
+        "unclear_time": false,
+        "not_home": false,
+        "urgent": false,
+        "do_not_call": false,
+        "question": null
+      },
+      "rag": null,
+      "decision": {
+        "visit_id": "V05",
+        "customer_id": "C05",
+        "case_id": "5",
+        "action": "slot_full",
+        "human_handoff": true,
+        "reason": "Requested slot is full; retain original hold and offer alternatives through human.",
+        "urgency": "normal"
+      },
+      "events": [
+        {
+          "node": "calling_agent",
+          "event": {
+            "status": "reschedule",
+            "key": "3"
+          }
+        },
+        {
+          "node": "detail_agent",
+          "event": {
+            "json": {
+              "language": "en",
+              "appliance_problem": "fridge not cooling",
+              "landmark": "Mock Park",
+              "preferred_slot": "11:00",
+              "unclear_time": false,
+              "not_home": false,
+              "urgent": false,
+              "do_not_call": false,
+              "question": null
+            },
+            "retrieval": null
+          }
+        },
+        {
+          "node": "decision_agent",
+          "event": {
+            "visit_id": "V05",
+            "customer_id": "C05",
+            "case_id": "5",
+            "action": "slot_full",
+            "human_handoff": true,
+            "reason": "Requested slot is full; retain original hold and offer alternatives through human.",
+            "urgency": "normal"
+          }
+        },
+        {
+          "node": "human_handoff",
+          "event": {
+            "visit_id": "V05",
+            "reason": "Requested slot is full; retain original hold and offer alternatives through human.",
+            "priority": "normal",
+            "contact_method": "human_review"
+          }
+        }
+      ],
+      "human_queue": [
+        {
+          "visit_id": "V05",
+          "reason": "Requested slot is full; retain original hold and offer alternatives through human.",
+          "priority": "normal",
+          "contact_method": "human_review"
+        }
+      ]
+    },
+    {
+      "run_id": "90a2c034-e473-4532-a8e3-05140a4d404f",
+      "visit_id": "V06",
+      "case_id": "6",
+      "transcript": {
+        "key": "1",
+        "customer_reply": "There is a burning smell from the appliance",
+        "agent_messages": [
+          "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+          "Thank you. Let's confirm your visit details.",
+          "Please describe the appliance problem, a nearby address landmark and preferred time slot.",
+          "Stop using the appliance. If safe, disconnect its power. A human will review urgently.",
+          "Human handoff queued."
+        ]
+      },
+      "details": {
+        "language": "en",
+        "appliance_problem": null,
+        "landmark": null,
+        "preferred_slot": null,
+        "unclear_time": false,
+        "not_home": false,
+        "urgent": true,
+        "do_not_call": false,
+        "question": null
+      },
+      "rag": null,
+      "decision": {
+        "visit_id": "V06",
+        "customer_id": "C06",
+        "case_id": "6",
+        "action": "urgent_handoff",
+        "human_handoff": true,
+        "reason": "Possible electrical or fire hazard; human review required.",
+        "urgency": "urgent"
+      },
+      "events": [
+        {
+          "node": "calling_agent",
+          "event": {
+            "status": "confirm",
+            "key": "1"
+          }
+        },
+        {
+          "node": "detail_agent",
+          "event": {
+            "json": {
+              "language": "en",
+              "appliance_problem": null,
+              "landmark": null,
+              "preferred_slot": null,
+              "unclear_time": false,
+              "not_home": false,
+              "urgent": true,
+              "do_not_call": false,
+              "question": null
+            },
+            "retrieval": null
+          }
+        },
+        {
+          "node": "decision_agent",
+          "event": {
+            "visit_id": "V06",
+            "customer_id": "C06",
+            "case_id": "6",
+            "action": "urgent_handoff",
+            "human_handoff": true,
+            "reason": "Possible electrical or fire hazard; human review required.",
+            "urgency": "urgent"
+          }
+        },
+        {
+          "node": "human_handoff",
+          "event": {
+            "visit_id": "V06",
+            "reason": "Possible electrical or fire hazard; human review required.",
+            "priority": "urgent",
+            "contact_method": "human_review"
+          }
+        }
+      ],
+      "human_queue": [
+        {
+          "visit_id": "V06",
+          "reason": "Possible electrical or fire hazard; human review required.",
+          "priority": "urgent",
+          "contact_method": "human_review"
+        }
+      ]
+    },
+    {
+      "run_id": "90a2c034-e473-4532-a8e3-05140a4d404f",
+      "visit_id": "V07",
+      "case_id": "7",
+      "transcript": {
+        "key": "1",
+        "customer_reply": "How much will the repair cost?",
+        "agent_messages": [
+          "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+          "Thank you. Let's confirm your visit details.",
+          "Please describe the appliance problem, a nearby address landmark and preferred time slot.",
+          "I do not have that information in our FAQ. A human will follow up.",
+          "No grounded FAQ answer; no price invented.",
+          "Human handoff queued."
+        ]
+      },
+      "details": {
+        "language": "en",
+        "appliance_problem": null,
+        "landmark": null,
+        "preferred_slot": null,
+        "unclear_time": false,
+        "not_home": false,
+        "urgent": false,
+        "do_not_call": false,
+        "question": "How much will the repair cost?"
+      },
+      "rag": {
+        "known": false,
+        "answer": "I do not have that information in our FAQ. A human will follow up.",
+        "sources": []
+      },
+      "decision": {
+        "visit_id": "V07",
+        "customer_id": "C07",
+        "case_id": "7",
+        "action": "unknown_faq_handoff",
+        "human_handoff": true,
+        "reason": "No grounded FAQ answer; no price invented.",
+        "urgency": "normal"
+      },
+      "events": [
+        {
+          "node": "calling_agent",
+          "event": {
+            "status": "confirm",
+            "key": "1"
+          }
+        },
+        {
+          "node": "detail_agent",
+          "event": {
+            "json": {
+              "language": "en",
+              "appliance_problem": null,
+              "landmark": null,
+              "preferred_slot": null,
+              "unclear_time": false,
+              "not_home": false,
+              "urgent": false,
+              "do_not_call": false,
+              "question": "How much will the repair cost?"
+            },
+            "retrieval": {
+              "known": false,
+              "answer": "I do not have that information in our FAQ. A human will follow up.",
+              "sources": []
+            }
+          }
+        },
+        {
+          "node": "decision_agent",
+          "event": {
+            "visit_id": "V07",
+            "customer_id": "C07",
+            "case_id": "7",
+            "action": "unknown_faq_handoff",
+            "human_handoff": true,
+            "reason": "No grounded FAQ answer; no price invented.",
+            "urgency": "normal"
+          }
+        },
+        {
+          "node": "human_handoff",
+          "event": {
+            "visit_id": "V07",
+            "reason": "No grounded FAQ answer; no price invented.",
+            "priority": "normal",
+            "contact_method": "human_review"
+          }
+        }
+      ],
+      "human_queue": [
+        {
+          "visit_id": "V07",
+          "reason": "No grounded FAQ answer; no price invented.",
+          "priority": "normal",
+          "contact_method": "human_review"
+        }
+      ]
+    },
+    {
+      "run_id": "90a2c034-e473-4532-a8e3-05140a4d404f",
+      "visit_id": "V08",
+      "case_id": "8",
+      "transcript": {
+        "key": "1",
+        "customer_reply": "Do not call me again",
+        "agent_messages": [
+          "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+          "We will not call you again.",
+          "Opt-out saved. No further automated calling.",
+          "Human handoff queued."
+        ]
+      },
+      "details": {
+        "language": "en",
+        "appliance_problem": null,
+        "landmark": null,
+        "preferred_slot": null,
+        "unclear_time": false,
+        "not_home": false,
+        "urgent": false,
+        "do_not_call": true,
+        "question": null
+      },
+      "rag": null,
+      "decision": {
+        "visit_id": "V08",
+        "customer_id": "C08",
+        "case_id": "8",
+        "action": "do_not_call",
+        "human_handoff": true,
+        "reason": "Opt-out recorded; suppress further calls, retain booking pending non-call review.",
+        "urgency": "normal"
+      },
+      "events": [
+        {
+          "node": "calling_agent",
+          "event": {
+            "status": "opt_out",
+            "key": "1"
+          }
+        },
+        {
+          "node": "decision_agent",
+          "event": {
+            "visit_id": "V08",
+            "customer_id": "C08",
+            "case_id": "8",
+            "action": "do_not_call",
+            "human_handoff": true,
+            "reason": "Opt-out recorded; suppress further calls, retain booking pending non-call review.",
+            "urgency": "normal"
+          }
+        },
+        {
+          "node": "human_handoff",
+          "event": {
+            "visit_id": "V08",
+            "reason": "Opt-out recorded; suppress further calls, retain booking pending non-call review.",
+            "priority": "normal",
+            "contact_method": "non_call_only"
+          }
+        }
+      ],
+      "human_queue": [
+        {
+          "visit_id": "V08",
+          "reason": "Opt-out recorded; suppress further calls, retain booking pending non-call review.",
+          "priority": "normal",
+          "contact_method": "non_call_only"
+        }
+      ]
+    },
+    {
+      "run_id": "90a2c034-e473-4532-a8e3-05140a4d404f",
+      "visit_id": "V09",
+      "case_id": "9",
+      "transcript": {
+        "key": "1",
+        "customer_reply": "समस्या: फ्रिज ठंडा नहीं हो रहा; निशानी: मॉक पार्क; समय: शाम 4 बजे",
+        "agent_messages": [
+          "कल की विजिट की पुष्टि के लिए 1, रद्द करने के लिए 2, समय बदलने के लिए 3 दबाएँ।",
+          "धन्यवाद। विजिट की जानकारी की पुष्टि करें।",
+          "कृपया उपकरण की समस्या, पास का लैंडमार्क और पसंदीदा समय बताएं।",
+          "Explicit confirmation and complete details."
+        ]
+      },
+      "details": {
+        "language": "hi",
+        "appliance_problem": "फ्रिज ठंडा नहीं हो रहा",
+        "landmark": "मॉक पार्क",
+        "preferred_slot": "16:00",
+        "unclear_time": false,
+        "not_home": false,
+        "urgent": false,
+        "do_not_call": false,
+        "question": null
+      },
+      "rag": null,
+      "decision": {
+        "visit_id": "V09",
+        "customer_id": "C09",
+        "case_id": "9",
+        "action": "confirmed",
+        "human_handoff": false,
+        "reason": "Explicit confirmation and complete details.",
+        "urgency": "normal"
+      },
+      "events": [
+        {
+          "node": "calling_agent",
+          "event": {
+            "status": "confirm",
+            "key": "1"
+          }
+        },
+        {
+          "node": "detail_agent",
+          "event": {
+            "json": {
+              "language": "hi",
+              "appliance_problem": "फ्रिज ठंडा नहीं हो रहा",
+              "landmark": "मॉक पार्क",
+              "preferred_slot": "16:00",
+              "unclear_time": false,
+              "not_home": false,
+              "urgent": false,
+              "do_not_call": false,
+              "question": null
+            },
+            "retrieval": null
+          }
+        },
+        {
+          "node": "decision_agent",
+          "event": {
+            "visit_id": "V09",
+            "customer_id": "C09",
+            "case_id": "9",
+            "action": "confirmed",
+            "human_handoff": false,
+            "reason": "Explicit confirmation and complete details.",
+            "urgency": "normal"
+          }
+        }
+      ],
+      "human_queue": []
+    },
+    {
+      "run_id": "90a2c034-e473-4532-a8e3-05140a4d404f",
+      "visit_id": "V10",
+      "case_id": "10",
+      "transcript": {
+        "key": "2",
+        "customer_reply": "",
+        "agent_messages": [
+          "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+          "Your visit has been cancelled.",
+          "Customer explicitly cancelled; release slot."
+        ]
+      },
+      "details": {},
+      "rag": null,
+      "decision": {
+        "visit_id": "V10",
+        "customer_id": "C10",
+        "case_id": "10",
+        "action": "cancelled",
+        "human_handoff": false,
+        "reason": "Customer explicitly cancelled; release slot.",
+        "urgency": "normal"
+      },
+      "events": [
+        {
+          "node": "calling_agent",
+          "event": {
+            "status": "cancel",
+            "key": "2"
+          }
+        },
+        {
+          "node": "decision_agent",
+          "event": {
+            "visit_id": "V10",
+            "customer_id": "C10",
+            "case_id": "10",
+            "action": "cancelled",
+            "human_handoff": false,
+            "reason": "Customer explicitly cancelled; release slot.",
+            "urgency": "normal"
+          }
+        }
+      ],
+      "human_queue": []
+    }
+  ],
+  "waiting_offers": [
+    {
+      "visit_id": "W01",
+      "customer_id": "C11",
+      "technician_id": "T03",
+      "service_date": "2026-12-29",
+      "slot": "09:00",
+      "status": "waiting_list_tentative",
+      "reason": "Freed slot offered to highest-priority opted-in waiting customer; pending confirmation."
+    },
+    {
+      "visit_id": "W02",
+      "customer_id": "C12",
+      "technician_id": "T02",
+      "service_date": "2026-12-29",
+      "slot": "16:00",
+      "status": "waiting_list_tentative",
+      "reason": "Freed slot offered to highest-priority opted-in waiting customer; pending confirmation."
+    }
+  ],
+  "original": {
+    "service_date": "2026-12-29",
+    "visits": [
+      {
+        "visit_id": "V01",
+        "customer_id": "C01",
+        "technician_id": "T01",
+        "slot": "09:00",
+        "service_date": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "visit_id": "V02",
+        "customer_id": "C02",
+        "technician_id": "T02",
+        "slot": "09:00",
+        "service_date": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "visit_id": "V03",
+        "customer_id": "C03",
+        "technician_id": "T03",
+        "slot": "09:00",
+        "service_date": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "visit_id": "V04",
+        "customer_id": "C04",
+        "technician_id": "T01",
+        "slot": "11:00",
+        "service_date": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "visit_id": "V05",
+        "customer_id": "C05",
+        "technician_id": "T01",
+        "slot": "14:00",
+        "service_date": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "visit_id": "V06",
+        "customer_id": "C06",
+        "technician_id": "T02",
+        "slot": "11:00",
+        "service_date": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "visit_id": "V07",
+        "customer_id": "C07",
+        "technician_id": "T03",
+        "slot": "11:00",
+        "service_date": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "visit_id": "V08",
+        "customer_id": "C08",
+        "technician_id": "T02",
+        "slot": "14:00",
+        "service_date": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "visit_id": "V09",
+        "customer_id": "C09",
+        "technician_id": "T01",
+        "slot": "16:00",
+        "service_date": "2026-12-29",
+        "status": "booked"
+      },
+      {
+        "visit_id": "V10",
+        "customer_id": "C10",
+        "technician_id": "T02",
+        "slot": "16:00",
+        "service_date": "2026-12-29",
+        "status": "booked"
+      }
+    ],
+    "customers": [
+      {
+        "customer_id": "C01",
+        "name": "Mock Customer 01",
+        "do_not_call": false
+      },
+      {
+        "customer_id": "C02",
+        "name": "Mock Customer 02",
+        "do_not_call": false
+      },
+      {
+        "customer_id": "C03",
+        "name": "Mock Customer 03",
+        "do_not_call": false
+      },
+      {
+        "customer_id": "C04",
+        "name": "Mock Customer 04",
+        "do_not_call": false
+      },
+      {
+        "customer_id": "C05",
+        "name": "Mock Customer 05",
+        "do_not_call": false
+      },
+      {
+        "customer_id": "C06",
+        "name": "Mock Customer 06",
+        "do_not_call": false
+      },
+      {
+        "customer_id": "C07",
+        "name": "Mock Customer 07",
+        "do_not_call": false
+      },
+      {
+        "customer_id": "C08",
+        "name": "Mock Customer 08",
+        "do_not_call": false
+      },
+      {
+        "customer_id": "C09",
+        "name": "Mock Customer 09",
+        "do_not_call": false
+      },
+      {
+        "customer_id": "C10",
+        "name": "Mock Customer 10",
+        "do_not_call": false
+      },
+      {
+        "customer_id": "C11",
+        "name": "Mock Customer 11",
+        "do_not_call": false
+      },
+      {
+        "customer_id": "C12",
+        "name": "Mock Customer 12",
+        "do_not_call": false
+      },
+      {
+        "customer_id": "C13",
+        "name": "Mock Customer 13",
+        "do_not_call": false
+      },
+      {
+        "customer_id": "C14",
+        "name": "Mock Customer 14",
+        "do_not_call": false
+      }
+    ],
+    "technicians": [
+      {
+        "technician_id": "T01",
+        "name": "Technician 1"
+      },
+      {
+        "technician_id": "T02",
+        "name": "Technician 2"
+      },
+      {
+        "technician_id": "T03",
+        "name": "Technician 3"
+      }
+    ],
+    "waiting": [
+      {
+        "visit_id": "W01",
+        "customer_id": "C11",
+        "service_date": "2026-12-29",
+        "acceptable_slots": [
+          "09:00",
+          "11:00",
+          "14:00",
+          "16:00"
+        ],
+        "priority": 1,
+        "opted_in": true
+      },
+      {
+        "visit_id": "W02",
+        "customer_id": "C12",
+        "service_date": "2026-12-29",
+        "acceptable_slots": [
+          "09:00",
+          "11:00",
+          "14:00",
+          "16:00"
+        ],
+        "priority": 2,
+        "opted_in": true
+      },
+      {
+        "visit_id": "W03",
+        "customer_id": "C13",
+        "service_date": "2026-12-29",
+        "acceptable_slots": [
+          "09:00",
+          "11:00",
+          "14:00",
+          "16:00"
+        ],
+        "priority": 3,
+        "opted_in": true
+      },
+      {
+        "visit_id": "W04",
+        "customer_id": "C14",
+        "service_date": "2026-12-29",
+        "acceptable_slots": [
+          "09:00",
+          "11:00",
+          "14:00",
+          "16:00"
+        ],
+        "priority": 4,
+        "opted_in": true
+      }
+    ]
+  },
+  "summary": {
+    "cases": 10,
+    "confirmed": 1,
+    "human_handoffs": 8,
+    "waiting_offers": 2,
+    "unique_technician_slots": 10
+  }
+}

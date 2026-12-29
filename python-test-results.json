@@ -1,0 +1,216 @@
+[
+  {
+    "case": "1",
+    "decision": {
+      "visit_id": "V01",
+      "customer_id": "C01",
+      "case_id": "1",
+      "action": "human_review",
+      "human_handoff": true,
+      "reason": "Invalid key: hold slot and route to retry queue.",
+      "urgency": "normal"
+    },
+    "structured_json": {},
+    "rag": null
+  },
+  {
+    "case": "2",
+    "decision": {
+      "visit_id": "V02",
+      "customer_id": "C02",
+      "case_id": "2",
+      "action": "human_review",
+      "human_handoff": true,
+      "reason": "No answer: hold slot and route to retry queue.",
+      "urgency": "normal"
+    },
+    "structured_json": {},
+    "rag": null
+  },
+  {
+    "case": "3",
+    "decision": {
+      "visit_id": "V03",
+      "customer_id": "C03",
+      "case_id": "3",
+      "action": "released_for_reschedule",
+      "human_handoff": true,
+      "reason": "Customer will not be home; release slot and arrange follow-up.",
+      "urgency": "normal"
+    },
+    "structured_json": {
+      "language": "en",
+      "appliance_problem": null,
+      "landmark": null,
+      "preferred_slot": null,
+      "unclear_time": false,
+      "not_home": true,
+      "urgent": false,
+      "do_not_call": false,
+      "question": null
+    },
+    "rag": null
+  },
+  {
+    "case": "4",
+    "decision": {
+      "visit_id": "V04",
+      "customer_id": "C04",
+      "case_id": "4",
+      "action": "clarify_time",
+      "human_handoff": true,
+      "reason": "No unambiguous supported time slot; hold and clarify.",
+      "urgency": "normal"
+    },
+    "structured_json": {
+      "language": "en",
+      "appliance_problem": null,
+      "landmark": null,
+      "preferred_slot": null,
+      "unclear_time": true,
+      "not_home": false,
+      "urgent": false,
+      "do_not_call": false,
+      "question": null
+    },
+    "rag": null
+  },
+  {
+    "case": "5",
+    "decision": {
+      "visit_id": "V05",
+      "customer_id": "C05",
+      "case_id": "5",
+      "action": "slot_full",
+      "human_handoff": true,
+      "reason": "Requested slot is full; retain original hold and offer alternatives through human.",
+      "urgency": "normal"
+    },
+    "structured_json": {
+      "language": "en",
+      "appliance_problem": "fridge not cooling",
+      "landmark": "Mock Park",
+      "preferred_slot": "11:00",
+      "unclear_time": false,
+      "not_home": false,
+      "urgent": false,
+      "do_not_call": false,
+      "question": null
+    },
+    "rag": null
+  },
+  {
+    "case": "6",
+    "decision": {
+      "visit_id": "V06",
+      "customer_id": "C06",
+      "case_id": "6",
+      "action": "urgent_handoff",
+      "human_handoff": true,
+      "reason": "Possible electrical or fire hazard; human review required.",
+      "urgency": "urgent"
+    },
+    "structured_json": {
+      "language": "en",
+      "appliance_problem": null,
+      "landmark": null,
+      "preferred_slot": null,
+      "unclear_time": false,
+      "not_home": false,
+      "urgent": true,
+      "do_not_call": false,
+      "question": null
+    },
+    "rag": null
+  },
+  {
+    "case": "7",
+    "decision": {
+      "visit_id": "V07",
+      "customer_id": "C07",
+      "case_id": "7",
+      "action": "unknown_faq_handoff",
+      "human_handoff": true,
+      "reason": "No grounded FAQ answer; no price invented.",
+      "urgency": "normal"
+    },
+    "structured_json": {
+      "language": "en",
+      "appliance_problem": null,
+      "landmark": null,
+      "preferred_slot": null,
+      "unclear_time": false,
+      "not_home": false,
+      "urgent": false,
+      "do_not_call": false,
+      "question": "How much will the repair cost?"
+    },
+    "rag": {
+      "known": false,
+      "answer": "I do not have that information in our FAQ. A human will follow up.",
+      "sources": []
+    }
+  },
+  {
+    "case": "8",
+    "decision": {
+      "visit_id": "V08",
+      "customer_id": "C08",
+      "case_id": "8",
+      "action": "do_not_call",
+      "human_handoff": true,
+      "reason": "Opt-out recorded; suppress further calls, retain booking pending non-call review.",
+      "urgency": "normal"
+    },
+    "structured_json": {
+      "language": "en",
+      "appliance_problem": null,
+      "landmark": null,
+      "preferred_slot": null,
+      "unclear_time": false,
+      "not_home": false,
+      "urgent": false,
+      "do_not_call": true,
+      "question": null
+    },
+    "rag": null
+  },
+  {
+    "case": "9",
+    "decision": {
+      "visit_id": "V09",
+      "customer_id": "C09",
+      "case_id": "9",
+      "action": "confirmed",
+      "human_handoff": false,
+      "reason": "Explicit confirmation and complete details.",
+      "urgency": "normal"
+    },
+    "structured_json": {
+      "language": "hi",
+      "appliance_problem": "फ्रिज ठंडा नहीं हो रहा",
+      "landmark": "मॉक पार्क",
+      "preferred_slot": "16:00",
+      "unclear_time": false,
+      "not_home": false,
+      "urgent": false,
+      "do_not_call": false,
+      "question": null
+    },
+    "rag": null
+  },
+  {
+    "case": "10",
+    "decision": {
+      "visit_id": "V10",
+      "customer_id": "C10",
+      "case_id": "10",
+      "action": "cancelled",
+      "human_handoff": false,
+      "reason": "Customer explicitly cancelled; release slot.",
+      "urgency": "normal"
+    },
+    "structured_json": {},
+    "rag": null
+  }
+]
